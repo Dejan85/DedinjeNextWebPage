@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       ["/nauka-istrazivanje/centar-izuzetnih-vrednosti", "/nauka-istrazivanje/nio"],
       ["/nauka-istrazivanje/lista-istrazivaca", "/nauka-istrazivanje/nio"],
       ["/nauka-istrazivanje/cardioview3d-lab", "/nauka-istrazivanje/3d-laboratorija"],
+      ["/klinike/klinicka-patologija", "/klinike"],
       ["/nauka-istrazivanje/cardioview3d-lab/workshop", "/nauka-istrazivanje/3d-laboratorija"],
     ];
     return moves.flatMap(([from, to]) => [

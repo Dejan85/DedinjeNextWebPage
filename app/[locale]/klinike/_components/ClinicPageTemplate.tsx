@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { transliterate } from "@/lib/transliteration/cyrillicToLatin";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -83,6 +83,7 @@ export interface ClinicPageData {
 // podnaslov, redovi oblika "![potpis](/putanja/slika.jpg)" kao slika sa potpisom, ostali kao pasus.
 export function ProcedureDesc({ text }: { text: string }) {
   const blocks: { kind: "p" | "ul" | "h" | "img"; lines: string[] }[] = [];
+  const isImg = (b?: { kind: string }) => b?.kind === "img";
   for (const line of text.split("\n").filter(Boolean)) {
     const last = blocks[blocks.length - 1];
     const img = /^!\[(.*)\]\((.+)\)$/.exec(line);
@@ -97,9 +98,14 @@ export function ProcedureDesc({ text }: { text: string }) {
       blocks.push({ kind: "p", lines: [line] });
     }
   }
-  return (
-    <>
-      {blocks.map((b, i) =>
+  // uzastopne slike idu jedna do druge u red
+  const groups: (typeof blocks)[] = [];
+  for (const b of blocks) {
+    const last = groups[groups.length - 1];
+    if (isImg(b) && isImg(last?.[0])) last.push(b);
+    else groups.push([b]);
+  }
+  const renderBlock = (b: (typeof blocks)[number], i: number) =>
         b.kind === "img" ? (
           <figure key={i} className={styles.figure}>
             <Image
@@ -124,11 +130,51 @@ export function ProcedureDesc({ text }: { text: string }) {
           </h5>
         ) : (
           <p key={i}>{b.lines[0]}</p>
+        );
+  return (
+    <>
+      {groups.map((g, gi) =>
+        g.length > 1 ? (
+          <div key={gi} className={styles.photoRow}>
+            {g.map((b, i) => renderBlock(b, i))}
+          </div>
+        ) : (
+          renderBlock(g[0], gi)
         ),
       )}
     </>
   );
 }
+
+// Na stranicama klinika prikazuje se samo rukovodstvo (upravnik/načelnik) i glavna sestra/tehničar —
+// ne ceo tim. Prepoznavanje je po ključnim rečima u imenu/ulozi (podaci nemaju eksplicitnu oznaku).
+const HEAD_RE =
+  /управник|начелник|руководилац|одговорни\s+техничар|главн[аи]\s+\S+|\b(head|chief|director|manager)\b/i;
+const NOT_HEAD_RE = /заменик|операционог|минимално|шеф\s|deputy|operating|minimally/i;
+const isHead = (text: string) => HEAD_RE.test(text) && !NOT_HEAD_RE.test(text);
+
+function getLeadership(groups: ClinicStaffGroup[]): ClinicStaffMember[] {
+  const out: ClinicStaffMember[] = [];
+  for (const g of groups) {
+    const headingHead = !!g.heading && g.heading.length < 40 && HEAD_RE.test(g.heading);
+    for (const m of g.members ?? []) {
+      if (isHead(`${m.name} ${m.role ?? ""}`)) out.push(m);
+    }
+    for (const n of g.names ?? []) {
+      if (isHead(n) || (headingHead && !NOT_HEAD_RE.test(n))) {
+        // "Име — uloga" / "Име, uloga" → ime + uloga
+        const m = /^(.+?)\s+[—–]\s+(.+)$/.exec(n) ?? /^(.+?),\s+(.+)$/.exec(n);
+        out.push(m ? { name: m[1], role: m[2] } : { name: n, role: headingHead ? g.heading : undefined });
+      }
+    }
+  }
+  return out;
+}
+
+const isNurse = (text: string) => /сестр|техничар|nurse|technician/i.test(text);
+
+const TOGGLE_SECTION_RE = /^(Нове технологије|Будући правци|New technolog|Future)/i;
+const TEAM_SECTION_RE = /^(Тим|Team)$/i;
 
 function ProcedureMedia({ item }: { item: ProcedureDetail }) {
   return (
@@ -164,15 +210,11 @@ function ProcedureMedia({ item }: { item: ProcedureDetail }) {
   );
 }
 
-function ProceduresBlock({ list }: { list: ProceduresListData }) {
+function ProcedureModal({ item, onClose }: { item: ProcedureDetail; onClose: () => void }) {
   const t = useTranslations("ClinicPage");
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
-  const detailed = list.detailedItems && list.detailedItems.length > 0 ? list.detailedItems : null;
-  const open = detailed && openIdx !== null ? detailed[openIdx] : null;
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenIdx(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -180,12 +222,43 @@ function ProceduresBlock({ list }: { list: ProceduresListData }) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [onClose]);
+
+  return (
+    <div className={styles.modalBackdrop} onClick={onClose}>
+      <div
+        className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-label={item.title}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className={styles.modalClose} onClick={onClose} aria-label={t("close")}>
+          <i className="fas fa-xmark" aria-hidden />
+        </button>
+        <h4>{item.title}</h4>
+        <ProcedureDesc text={item.desc} />
+        <ProcedureMedia item={item} />
+      </div>
+    </div>
+  );
+}
+
+// Podrazumevani šablon: stavke sa opisom (`detailedItems`) otvaraju popup sa kratkim
+// tekstom i slikama. Inline prikaz samo ako je eksplicitno `popup: false`.
+// `exclude` — naslovi koji se već otvaraju sa kartica oblasti (areas), pa se ovde ne ponavljaju.
+function ProceduresBlock({ list, exclude }: { list: ProceduresListData; exclude?: Set<string> }) {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const closeModal = useCallback(() => setOpenIdx(null), []);
+  const all = list.detailedItems && list.detailedItems.length > 0 ? list.detailedItems : null;
+  const detailed = all && exclude ? all.filter((d) => !exclude.has(d.title)) : all;
+  const open = detailed && openIdx !== null ? detailed[openIdx] : null;
+  if (all && detailed?.length === 0) return null;
 
   return (
     <div className={styles.proceduresBlock}>
       <h3>{list.title}</h3>
-      {detailed && list.popup ? (
+      {detailed && list.popup !== false ? (
         <ul className={styles.procedureButtons}>
           {detailed.map((item, idx) => (
             <li key={idx}>
@@ -217,29 +290,7 @@ function ProceduresBlock({ list }: { list: ProceduresListData }) {
         </ul>
       )}
 
-      {open && (
-        <div className={styles.modalBackdrop} onClick={() => setOpenIdx(null)}>
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-label={open.title}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className={styles.modalClose}
-              onClick={() => setOpenIdx(null)}
-              aria-label={t("close")}
-            >
-              <i className="fas fa-xmark" aria-hidden />
-            </button>
-            <h4>{open.title}</h4>
-            <ProcedureDesc text={open.desc} />
-            <ProcedureMedia item={open} />
-          </div>
-        </div>
-      )}
+      {open && <ProcedureModal item={open} onClose={closeModal} />}
     </div>
   );
 }
@@ -252,6 +303,43 @@ export function ClinicPageTemplate({ data }: { data: ClinicPageData }) {
   const pathname = usePathname();
   const slug = pathname.split("/").filter(Boolean).pop();
   const instructionsHref = `/za-pacijente/uputstva${slug ? `#${slug}` : ""}`;
+
+  // Kartica oblasti čiji se naslov poklapa sa naslovom opisa procedure otvara popup sa tim opisom.
+  const [areaModal, setAreaModal] = useState<ProcedureDetail | null>(null);
+  const closeAreaModal = useCallback(() => setAreaModal(null), []);
+  const detailByTitle = new Map(
+    [...(data.proceduresList?.detailedItems ?? []), ...(data.technologies?.detailedItems ?? [])].map((d) => [d.title, d]),
+  );
+  const linkedTitles = new Set(data.areas.map((a) => a.title).filter((title) => detailByTitle.has(title)));
+  const leadership = data.staffList ? getLeadership(data.staffList.groups) : [];
+  const visibleSections = (data.sections ?? []).filter((s) => !TEAM_SECTION_RE.test(s.title.trim()));
+  const regularSections = visibleSections.filter((s) => !TOGGLE_SECTION_RE.test(s.title.trim()));
+  const toggleSections = visibleSections.filter((s) => TOGGLE_SECTION_RE.test(s.title.trim()));
+  const renderSectionBody = (section: NonNullable<ClinicPageData["sections"]>[number]) => (
+    <>
+      {section.paragraphs.map((para, pIdx) => (
+        <ProcedureDesc key={pIdx} text={para} />
+      ))}
+      {(() => {
+        const photos = section.images?.length ? section.images : section.image ? [section.image] : [];
+        return photos.length > 0 ? (
+          <div className={styles.gallery}>
+            {photos.map((src, pIdx) => (
+              <Image
+                key={pIdx}
+                src={src}
+                alt={section.title}
+                width={900}
+                height={720}
+                sizes="(max-width: 768px) 100vw, 480px"
+                className={styles.galleryPhoto}
+              />
+            ))}
+          </div>
+        ) : null;
+      })()}
+    </>
+  );
 
   return (
     <>
@@ -286,6 +374,39 @@ export function ClinicPageTemplate({ data }: { data: ClinicPageData }) {
             </div>
           </div>
 
+          {(leadership.length > 0 || data.patientInstructions) && (
+            <div className={styles.infoBoxes}>
+              {leadership.map((member, idx) => {
+                const nurse = isNurse(`${member.name} ${member.role ?? ""}`);
+                return (
+                  <div key={idx} className={styles.infoBox}>
+                    <div className={styles.infoBoxIcon}>
+                      <i className={nurse ? "fas fa-user-nurse" : "fas fa-user-tie"} aria-hidden />
+                    </div>
+                    <div>
+                      <span className={styles.infoBoxLabel}>
+                        {member.role ?? (nurse ? t("headNurse") : t("leadership"))}
+                      </span>
+                      <strong>{personName(member.name)}</strong>
+                    </div>
+                  </div>
+                );
+              })}
+              {data.patientInstructions && (
+                <Link href={instructionsHref} className={`${styles.infoBox} ${styles.infoBoxLink}`}>
+                  <div className={styles.infoBoxIcon}>
+                    <i className="fas fa-file-medical" aria-hidden />
+                  </div>
+                  <div>
+                    <span className={styles.infoBoxLabel}>{t("patientInfo")}</span>
+                    <strong>{t("allInstructions")}</strong>
+                  </div>
+                  <i className={`fas fa-arrow-right ${styles.infoBoxArrow}`} aria-hidden />
+                </Link>
+              )}
+            </div>
+          )}
+
           {data.stats && data.stats.length > 0 && (
             <div className={styles.statsGrid}>
               {data.stats.map((stat, idx) => (
@@ -310,8 +431,8 @@ export function ClinicPageTemplate({ data }: { data: ClinicPageData }) {
             </div>
           )}
 
-          {data.proceduresList && <ProceduresBlock list={data.proceduresList} />}
-          {data.technologies && <ProceduresBlock list={data.technologies} />}
+          {data.proceduresList && <ProceduresBlock list={data.proceduresList} exclude={linkedTitles} />}
+          {data.technologies && <ProceduresBlock list={data.technologies} exclude={linkedTitles} />}
         </Container>
       </Section>
 
@@ -338,41 +459,8 @@ export function ClinicPageTemplate({ data }: { data: ClinicPageData }) {
         </section>
       )}
 
-      {data.staffList && (
-        <Section padding="small" className={styles.textBlock} background="gray">
-          <Container>
-            <div className={styles.staffBlock}>
-              <h3>{data.staffList.title}</h3>
-              <div className={styles.staffGroups}>
-                {data.staffList.groups.map((group, idx) => (
-                  <div key={idx} className={styles.staffGroup}>
-                    {group.heading && <h4>{group.heading}</h4>}
-                    {group.members && group.members.length > 0 ? (
-                      <ul>
-                        {group.members.map((member, memberIdx) => (
-                          <li key={memberIdx}>
-                            <strong>{personName(member.name)}</strong>
-                            {member.role && <span> — {member.role}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <ul>
-                        {group.names?.map((name, nameIdx) => (
-                          <li key={nameIdx}>{personName(name)}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Container>
-        </Section>
-      )}
-
       {data.areas.length > 0 && (
-      <Section padding="medium" background={data.staffList ? "white" : "gray"}>
+      <Section padding="medium" background="gray">
         <Container>
           <div className={styles.sectionHeader}>
             <span className={styles.sectionIconWrap}>
@@ -385,21 +473,46 @@ export function ClinicPageTemplate({ data }: { data: ClinicPageData }) {
           </div>
 
           <div className={styles.areasGrid}>
-            {data.areas.map((item, idx) => (
-              <div key={idx} className={styles.areaCard}>
-                <div className={styles.areaCardIcon}>
-                  <i className={item.icon} aria-hidden />
+            {data.areas.map((item, idx) => {
+              const detail = detailByTitle.get(item.title);
+              const content = (
+                <>
+                  <div className={styles.areaCardIcon}>
+                    <i className={item.icon} aria-hidden />
+                  </div>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                  {detail && (
+                    <span className={styles.areaCardMore}>
+                      {t("moreInfo")} <i className="fas fa-circle-info" aria-hidden />
+                    </span>
+                  )}
+                </>
+              );
+              return detail ? (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`${styles.areaCard} ${styles.areaCardButton}`}
+                  onClick={() => setAreaModal(detail)}
+                  aria-haspopup="dialog"
+                >
+                  {content}
+                </button>
+              ) : (
+                <div key={idx} className={styles.areaCard}>
+                  {content}
                 </div>
-                <h4>{item.title}</h4>
-                <p>{item.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </Section>
       )}
 
-      {data.sections?.map((section, idx) => (
+      {areaModal && <ProcedureModal item={areaModal} onClose={closeAreaModal} />}
+
+      {regularSections.map((section, idx) => (
         <Section
           key={idx}
           padding="small"
@@ -412,48 +525,31 @@ export function ClinicPageTemplate({ data }: { data: ClinicPageData }) {
                 {section.icon && <i className={section.icon} aria-hidden />}
                 {section.title}
               </h3>
-              {section.paragraphs.map((para, pIdx) => (
-                <ProcedureDesc key={pIdx} text={para} />
-              ))}
-              {(() => {
-                const photos = section.images?.length ? section.images : section.image ? [section.image] : [];
-                return photos.length > 0 ? (
-                  <div className={styles.gallery}>
-                    {photos.map((src, pIdx) => (
-                      <Image
-                        key={pIdx}
-                        src={src}
-                        alt={section.title}
-                        width={900}
-                        height={720}
-                        sizes="(max-width: 768px) 100vw, 480px"
-                        className={styles.galleryPhoto}
-                      />
-                    ))}
-                  </div>
-                ) : null;
-              })()}
+              {renderSectionBody(section)}
             </div>
           </Container>
         </Section>
       ))}
 
-      {data.patientInstructions && (
-        <Section padding="small" className={styles.textBlock} background={data.staffList ? "gray" : "white"}>
+      {toggleSections.length > 0 && (
+        <Section padding="small" className={styles.textBlock} background={regularSections.length % 2 === 0 ? "gray" : "white"}>
           <Container>
-            <div className={styles.instructionsBlock}>
-              <h3>{data.patientInstructions.title}</h3>
-              {data.patientInstructions.paragraphs.map((para, idx) => (
-                <ProcedureDesc key={idx} text={para} />
+            <div className={styles.toggleList}>
+              {toggleSections.map((section, idx) => (
+                <details key={idx} className={styles.toggle}>
+                  <summary>
+                    {section.icon && <i className={section.icon} aria-hidden />}
+                    <span>{section.title}</span>
+                    <i className={`fas fa-chevron-down ${styles.toggleChevron}`} aria-hidden />
+                  </summary>
+                  <div className={styles.toggleBody}>{renderSectionBody(section)}</div>
+                </details>
               ))}
-              <Link href={instructionsHref} className={styles.instructionsLink}>
-                <i className="fas fa-file-medical" aria-hidden />
-                {t("allInstructions")}
-              </Link>
             </div>
           </Container>
         </Section>
       )}
+
     </>
   );
 }

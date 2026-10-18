@@ -34,6 +34,7 @@
     "migrate:events-en-update": "tsx scripts/migrate-events-en-update.ts",
     "migrate:kardiohirurgija": "tsx scripts/migrate-kardiohirurgija.ts",
     "migrate:kardiohirurgija-procedure": "tsx scripts/migrate-kardiohirurgija-procedure.ts",
+    "migrate:kardiohirurgija-naslovi": "tsx scripts/migrate-kardiohirurgija-naslovi.ts",
     "migrate:o-nama": "tsx scripts/migrate-o-nama.ts",
     "migrate:site-settings": "tsx scripts/migrate-site-settings.ts",
     "migrate:director": "tsx scripts/migrate-director.ts",

@@ -74,10 +74,28 @@
     "home": "Home",
     "clinics": "Clinics",
     "close": "Close",
+    "moreInfo": "Learn more",
+    "leadership": "Leadership",
+    "headNurse": "Head nurse",
+    "patientInfo": "Patient information",
     "orgStructure": "Organizational structure",
     "results": "Key results",
     "areasTitle": "Key areas of work",
     "areasSubtitle": "From diagnosis to full recovery",
     "allInstructions": "All patient instructions"
+  },
+  "KlinikePage": {
+    "breadcrumbHome": "Home",
+    "breadcrumbClinics": "Clinics",
+    "title": "Clinics of the Institute",
+    "subtitle": "Modern clinics equipped with the latest medical technology, with a team of experts dedicated to your health and well-being",
+    "aboutBadge": "Your national institute",
+    "aboutHeading": "Institute for Cardiovascular Diseases",
+    "aboutLead": "As a leading institution in the diagnosis, treatment and research of cardiovascular diseases, the National Institute for Cardiovascular Diseases „Dedinje” provides top-quality medical care. Our team of experts treats heart and vascular problems using the most advanced diagnostic methods and personalized therapies.",
+    "aboutBody": "Our team of experts, consisting of cardiac surgeons, vascular surgeons and other medical specialists, is dedicated to your health and well-being. Using the latest medical technology, we provide services in line with international treatment standards. The safety and well-being of our patients is of utmost importance to us.",
+    "videoOverlay": "Watch the video about our clinics",
+    "videoCaption": "Video presentation of the Institute’s clinics",
+    "allTitle": "All clinics in one place",
+    "allSubtitle": "Choose the clinic you need and learn more about the services"
   }
 }

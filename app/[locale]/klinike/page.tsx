@@ -3,13 +3,16 @@ import {
   VideoPlayer,
   ClinicCard,
   ClinicCardGrid,
+  ClinicGroupCard,
   Section,
   Container,
 } from "@/components/shared";
+import { getTranslations } from "next-intl/server";
 import { client } from "@/sanity/lib/client";
 import { CLINICS_LIST_QUERY } from "@/sanity/lib/queries";
 import { localize, type Locale } from "@/sanity/lib/locale";
 import type { ClinicPage as ClinicPageDoc } from "@/sanity/types";
+import { HUB_ENTRIES } from "./hierarchy";
 import { metadata } from "./metadata";
 import styles from "./page.module.css";
 
@@ -28,7 +31,6 @@ const FALLBACK_CLINICS: { icon: string; title: string; subtitle: string; slug: s
   { icon: "fas fa-heart-circle-check", title: "Центар за структурне болести срца", subtitle: "ТАВИ, МитраКлип, ТрикВалв и друге структурне интервенције", slug: "centar-strukturne-bolesti-srca" },
   { icon: "fas fa-clipboard-check", title: "Одељење преоперативне припреме", subtitle: "Пријем, процена ризика и припрема за кардиохируршку процедуру", slug: "preoperativna-priprema" },
   { icon: "fas fa-hospital", title: "Поликлиника Института", subtitle: "Амбулантне здравствене услуге", slug: "poliklinika" },
-  { icon: "fas fa-microscope", title: "Кабинет за клиничку патологију", subtitle: "Патолошке анализе и дијагностика", slug: "klinicka-patologija" },
   { icon: "fas fa-heart", title: "Клиника за кардиологију", subtitle: "Дијагностика и лечење срца", slug: "kardiologija" },
   { icon: "fas fa-x-ray", title: "Кардиоваскуларна компјутеризована дијагностика КВ КТ и КВ МР", subtitle: "Напредне технологије дијагностике", slug: "kv-dijagnostika" },
   { icon: "fas fa-laptop-medical", title: "Телемедицина", subtitle: "Здравствене услуге на даљину", slug: "telemedicina" },
@@ -46,6 +48,7 @@ export default async function KlinikePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const t = await getTranslations("KlinikePage");
   let clinics: Pick<ClinicPageDoc, "title" | "subtitle" | "introIcon" | "slug">[] = [];
 
   try {
@@ -56,15 +59,17 @@ export default async function KlinikePage({
   }
 
   const clinicCards = clinics.length > 0
-    ? clinics.map((c) => ({ icon: c.introIcon, title: c.title, subtitle: c.subtitle, slug: c.slug.current }))
+    ? clinics.map((c) => ({ icon: c.introIcon ?? "fas fa-heart", title: c.title, subtitle: c.subtitle, slug: c.slug.current }))
     : FALLBACK_CLINICS;
+  const bySlug = new Map(clinicCards.map((c) => [c.slug, c]));
+  const loc = locale === "en" ? "en" : "sr";
 
   return (
     <>
       <PageHeader
-        breadcrumbs={[{ label: "Почетна", href: "/" }, { label: "Клинике" }]}
-        title="Клинике института"
-        subtitle="Савремене клинике опремљене најновијом медицинском технологијом, са тимом стручњака посвећених вашем здрављу и благостању"
+        breadcrumbs={[{ label: t("breadcrumbHome"), href: "/" }, { label: t("breadcrumbClinics") }]}
+        title={t("title")}
+        subtitle={t("subtitle")}
       />
 
       {/* About */}
@@ -74,31 +79,23 @@ export default async function KlinikePage({
             <div className={styles.aboutContent}>
               <div className={styles.aboutBadge}>
                 <i className="fas fa-hospital" aria-hidden />
-                <span>Ваш национални институт</span>
+                <span>{t("aboutBadge")}</span>
               </div>
               <h2 className={styles.aboutHeading}>
-                Институт за срце и крвне судове
+                {t("aboutHeading")}
               </h2>
               <p className={styles.aboutLead}>
-                Као водећа установа у дијагностици, лечењу и истраживању
-                кардиоваскуларних обољења, Национални институт за срце и крвне судове „Дедиње” пружа врхунску медицинску негу. Наш тим стручњака се бави
-                срчаним и васкуларним проблемима користећи најсавременије
-                дијагностичке методе и персонализоване терапије.
+                {t("aboutLead")}
               </p>
               <p className={styles.aboutBody}>
-                Наш тим стручњака, који се састоји од кардиохирурга, васкуларних
-                хирурга и других медицинских стручњака, посвећен је вашем
-                здрављу и добробити. Користећи најновију технологију у медицини,
-                пружамо услуге које су у складу са међународним стандардима
-                лечења. Безбедност и добробит наших пацијената су нам од
-                највећег значаја.
+                {t("aboutBody")}
               </p>
             </div>
             <div className={styles.aboutVideo}>
               <VideoPlayer
                 videoSrc="/videos/klinike-video.mp4"
-                overlayText="Погледајте видео о нашим клиникама"
-                caption="Видео презентација клиника Института"
+                overlayText={t("videoOverlay")}
+                caption={t("videoCaption")}
               />
             </div>
           </div>
@@ -113,24 +110,48 @@ export default async function KlinikePage({
               <i className="fas fa-hospital-user" aria-hidden />
             </span>
             <div>
-              <h2>Све клинике на једном месту</h2>
+              <h2>{t("allTitle")}</h2>
               <p>
-                Изаберите клинику која вам је потребна и сазнајте више о
-                услугама
+                {t("allSubtitle")}
               </p>
             </div>
           </div>
 
           <ClinicCardGrid>
-            {clinicCards.map((clinic) => (
-              <ClinicCard
-                key={clinic.slug}
-                icon={clinic.icon}
-                title={clinic.title}
-                subtitle={clinic.subtitle}
-                href={`/klinike/${clinic.slug}`}
-              />
-            ))}
+            {HUB_ENTRIES.map((entry) => {
+              if (entry.kind === "single") {
+                const clinic = bySlug.get(entry.slug);
+                if (!clinic) return null;
+                return (
+                  <ClinicCard
+                    key={clinic.slug}
+                    icon={clinic.icon}
+                    title={clinic.title}
+                    subtitle={clinic.subtitle}
+                    href={`/klinike/${clinic.slug}`}
+                  />
+                );
+              }
+              const parent = entry.slug ? bySlug.get(entry.slug) : undefined;
+              const title = parent?.title ?? entry.title?.[loc];
+              const items = entry.children.flatMap((slug) => {
+                const child = bySlug.get(slug);
+                return child
+                  ? [{ title: child.title, href: `/klinike/${child.slug}`, icon: child.icon }]
+                  : [];
+              });
+              if (!title || items.length === 0) return null;
+              return (
+                <ClinicGroupCard
+                  key={entry.slug ?? title}
+                  icon={entry.icon}
+                  title={title}
+                  subtitle={parent?.subtitle}
+                  href={parent ? `/klinike/${parent.slug}` : undefined}
+                  items={items}
+                />
+              );
+            })}
           </ClinicCardGrid>
         </Container>
       </Section>

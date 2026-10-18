@@ -248,22 +248,76 @@
 .textSection p { font-size: 15px; line-height: 1.8; color: var(--gray-600); margin: 0 0 12px; }
 .textSection p:last-child { margin-bottom: 0; }
 
-.staffBlock h3 { font-size: 18px; font-weight: 800; color: var(--gray-800); margin: 0 0 20px; }
-
-.staffGroups {
+.infoBoxes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+  margin-bottom: 28px;
 }
 
-.staffGroup h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin: 0 0 10px; }
-.staffGroup ul { list-style: none; margin: 0; padding: 0; }
-.staffGroup li { font-size: 14px; color: var(--gray-600); padding: 5px 0; border-bottom: 1px solid var(--gray-200); }
-.staffGroup li:last-child { border-bottom: none; }
+.infoBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  text-decoration: none;
+}
 
-.instructionsBlock h3 { font-size: 18px; font-weight: 800; color: var(--gray-800); margin: 0 0 14px; }
-.instructionsBlock p { font-size: 15px; line-height: 1.8; color: var(--gray-600); margin: 0 0 12px; }
-.instructionsBlock p:last-child { margin-bottom: 0; }
+.infoBoxIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.infoBoxIcon i { font-size: 18px; color: var(--white); }
+
+.infoBoxLabel { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--gray-500); margin-bottom: 2px; }
+.infoBox strong { display: block; font-size: 15px; line-height: 1.4; color: var(--gray-800); }
+
+.infoBoxLink { transition: border-color 0.2s, box-shadow 0.2s; }
+.infoBoxLink:hover, .infoBoxLink:focus-visible { border-color: var(--primary); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+.infoBoxLink strong { color: var(--primary); }
+.infoBoxArrow { margin-left: auto; color: var(--primary); }
+
+.toggleList { display: flex; flex-direction: column; gap: 12px; }
+
+.toggle {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.toggle summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--gray-800);
+}
+.toggle summary::-webkit-details-marker { display: none; }
+.toggle summary > span { flex: 1; }
+.toggle summary > i:first-child { color: var(--primary); }
+.toggleChevron { font-size: 14px; color: var(--gray-500); transition: transform 0.2s ease; }
+.toggle[open] .toggleChevron { transform: rotate(180deg); }
+.toggle[open] summary { border-bottom: 1px solid var(--gray-200); }
+
+.toggleBody { padding: 18px 20px 20px; }
+.toggleBody p { font-size: 15px; line-height: 1.8; color: var(--gray-600); margin: 0 0 12px; }
+.toggleBody p:last-child { margin-bottom: 0; }
 
 .sectionHeader {
   display: flex;
@@ -322,6 +376,13 @@
   margin: 0 auto 16px;
   transition: all 0.3s ease;
 }
+
+.areaCardButton { font: inherit; width: 100%; cursor: pointer; }
+.areaCardMore {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-size: 12px; font-weight: 700; color: var(--primary);
+}
+.areaCardButton:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .areaCard:hover .areaCardIcon {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -386,12 +447,18 @@
 }
 
 .procedureDetail p + p, .procedureDetail p + ul, .procedureDetail ul + p { margin-top: 10px; }
-.procedureBullets { margin: 10px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: var(--gray-600); }
+.procedureBullets { margin: 10px 0 0; padding-left: 0; font-size: 14px; line-height: 1.8; color: var(--gray-600); }
 .figure { margin: 18px 0 0; }
 .figure .photo { margin: 0; }
 .figure figcaption { margin-top: 8px; font-size: 13px; font-style: italic; color: var(--gray-600); }
 .photoRow { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 18px; }
-.photoRow .figure { margin: 0; }
+.photoRow { flex-wrap: nowrap; }
+.photoRow .figure { margin: 0; flex: 1 1 0; min-width: 0; }
+.photoRow .figure .photo { width: 100%; height: 300px; max-height: none; object-fit: cover; }
+@media (max-width: 520px) {
+  .photoRow { flex-direction: column; }
+  .photoRow .figure .photo { height: auto; max-height: 360px; }
+}
 .procedureSubheading { font-size: 15px; font-weight: 700; color: var(--primary); margin: 20px 0 6px; }
 .procedureDetail .procedureSubheading:first-child { margin-top: 0; }
 
@@ -417,17 +484,12 @@
 .modal h4 { font-size: 20px; font-weight: 800; color: var(--gray-800); margin: 0 40px 14px 0; }
 .modal p { font-size: 15px; line-height: 1.8; color: var(--gray-600); margin: 0; }
 .modal p + p, .modal p + ul, .modal ul + p { margin-top: 10px; }
+.modal .procedureBullets { font-size: 15px; line-height: 1.8; }
 .modalClose {
   position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0;
   border-radius: 50%; background: var(--gray-100); color: var(--gray-700); cursor: pointer;
 }
 .modalClose:hover { background: var(--gray-200); }
-
-.instructionsLink {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
-  font-size: 15px; font-weight: 700; color: var(--primary); text-decoration: none;
-}
-.instructionsLink:hover { text-decoration: underline; }
 
 @media (max-width: 768px) {
   .procedureButtons { grid-template-columns: 1fr; }

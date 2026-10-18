@@ -41,7 +41,6 @@ const STATIC_ROUTES = [
   "/klinike/invazivna-dijagnostika",
   "/klinike/kardiohirurgija",
   "/klinike/kardiologija",
-  "/klinike/klinicka-patologija",
   "/klinike/kv-dijagnostika",
   "/klinike/laboratorija",
   "/klinike/poliklinika",

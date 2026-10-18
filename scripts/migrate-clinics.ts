@@ -11,7 +11,6 @@ import { DATA as fizikalnaMedicina } from "../app/[locale]/klinike/fizikalna-med
 import { DATA as invazivnaDijagnostika } from "../app/[locale]/klinike/invazivna-dijagnostika/data";
 import { DATA as kardiologija } from "../app/[locale]/klinike/kardiologija/data";
 import { DATA as kardiovaskularnaRehabilitacija } from "../app/[locale]/klinike/kardiovaskularna-rehabilitacija/data";
-import { DATA as klinickaPatologija } from "../app/[locale]/klinike/klinicka-patologija/data";
 import { DATA as kvDijagnostika } from "../app/[locale]/klinike/kv-dijagnostika/data";
 import { DATA as laboratorija } from "../app/[locale]/klinike/laboratorija/data";
 import { DATA as neinvazivnaDijagnostikaSrca } from "../app/[locale]/klinike/neinvazivna-dijagnostika-srca/data";
@@ -44,7 +43,6 @@ const CLINICS: { slug: string; data: ClinicPageData }[] = [
   { slug: "neinvazivna-dijagnostika-srca", data: neinvazivnaDijagnostikaSrca },
   { slug: "centar-srcana-slabost", data: centarSrcanaSlabost },
   { slug: "poliklinika", data: poliklinika },
-  { slug: "klinicka-patologija", data: klinickaPatologija },
   { slug: "kardiologija", data: kardiologija },
   { slug: "kv-dijagnostika", data: kvDijagnostika },
   { slug: "telemedicina", data: telemedicina },
