@@ -165,6 +165,20 @@ const istrazivaci: AccordionBlockData = {
   items: RESEARCHER_ITEMS,
 };
 
+const spisakIstrazivaca: DocumentListBlockData = {
+  _type: "documentListBlock",
+  heading: "Списак истраживача за преузимање",
+  subtitle: "Комплетан списак на дан 03.09.2026. са звањима, датумима и ORCID идентификаторима",
+  items: [
+    {
+      icon: "fas fa-file-excel",
+      label: "Списак истраживача на дан 03.09.2026. (XLSX)",
+      href: "/documents/nauka/spisak-istrazivaca-2026-09-03.xlsx",
+      year: "2026",
+    },
+  ],
+};
+
 export const DATA: PatientPage = {
   title: "NIO",
   subtitle: "Научноистраживачки одсек Националног института за срце и крвне судове „Дедиње”",
@@ -179,5 +193,6 @@ export const DATA: PatientPage = {
     mentorstvo,
     istrazivaciIntro,
     istrazivaci,
+    spisakIstrazivaca,
   ],
 };

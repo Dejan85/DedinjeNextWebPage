@@ -19,6 +19,7 @@ export type LabSlug = (typeof LAB_SLUGS)[number];
 
 const intro: IntroSectionBlock = {
   _type: "introSection",
+  highlighted: true,
   icon: "fas fa-cube",
   heading: "О 3Д лабораторији",
   paragraphs: [
@@ -30,11 +31,12 @@ const intro: IntroSectionBlock = {
 const oblasti: CardGridBlockData = {
   _type: "cardGridBlock",
   heading: "Области рада",
-  subtitle: "Кликом на картицу отвара се страница са детаљима",
   cards: [
     {
       icon: "fas fa-cubes",
       title: "Адитивне технологије",
+      subtitle: "Од дигиталног модела до физичког производа",
+      linkLabel: "Сазнај више",
       description:
         "3Д штампа и израда прецизних анатомских модела, прототипова и функционалних компоненти.",
       href: `${BASE}/aditivne-tehnologije`,
@@ -42,6 +44,8 @@ const oblasti: CardGridBlockData = {
     {
       icon: "fas fa-drafting-compass",
       title: "Инжењеринг и развој",
+      subtitle: "Пројектовање и развој иновативних медицинских решења",
+      linkLabel: "Сазнај више",
       description:
         "3Д моделовање, ЦАД пројектовање, конструкцијска разрада и развој медицинских уређаја и компоненти.",
       href: `${BASE}/inzenjering-i-razvoj`,
@@ -49,6 +53,8 @@ const oblasti: CardGridBlockData = {
     {
       icon: "fas fa-cogs",
       title: "Прототипирање и производња",
+      subtitle: "Од идеје до функционалног прототипа",
+      linkLabel: "Сазнај више",
       description:
         "Брза израда прототипова, машинска обрада и израда функционалних делова и компоненти.",
       href: `${BASE}/prototipiranje-i-proizvodnja`,
@@ -129,7 +135,7 @@ const kontakt: CardGridBlockData = {
 export const HUB_DATA: PatientPage = {
   title: "3Д лабораторија",
   subtitle:
-    "КардиоВју3Д ЛАБ — мултидисциплинарна лабораторија за 3Д технологије, инжењеринг и прототипирање у кардиоваскуларној медицини",
+    "Три језгра лабораторије посвећене 3Д штампи, инжењерингу и брзој изради прототипова у кардиоваскуларној медицини",
   pageBuilder: [intro, oblasti, koraci, primena, kontakt],
 };
 
@@ -174,7 +180,7 @@ const aditivneOprema: CardGridBlockData = {
       title: "Stratasys J5 Digital Anatomy",
       description:
         "Напредни ПолиЏет 3Д штампач намењен изради реалистичних анатомских модела, уз могућност симулације различитих ткива и анатомских структура ради примене у клиничким истраживањима и медицинској едукацији.",
-      href: "https://www.stratasys.com/en/3d-printers/printer-catalog/polyjet/j5-digital-anatomy/",
+      href: "https://www.stratasys.com/en/3d-printers/printer-catalog/polyjet/j5-digital-anatomy-printer/",
     },
   ],
 };

@@ -57,23 +57,25 @@ export default function DocumentListBlock({
                 <h3>{item.label}</h3>
               </div>
               <div className={styles.docActions}>
-                <button
-                  className={styles.docReadBtn}
-                  onClick={() => {
-                    setSelected(
-                      selected?.href === item.href ? null : { href: item.href, label: item.label }
-                    );
-                    if (selected?.href !== item.href) {
-                      setTimeout(() => {
-                        document.getElementById("pdf-viewer")?.scrollIntoView({ behavior: "smooth" });
-                      }, 100);
-                    }
-                  }}
-                >
-                  <i className={selected?.href === item.href ? "fas fa-times" : "fas fa-book-reader"} aria-hidden />
-                  {selected?.href === item.href ? t("close") : t("read")}
-                </button>
-                <a href={item.href} download className={styles.docDownloadBtn}>
+                {/\.pdf(?:[?#]|$)/i.test(item.href) && (
+                  <button
+                    className={styles.docReadBtn}
+                    onClick={() => {
+                      setSelected(
+                        selected?.href === item.href ? null : { href: item.href, label: item.label }
+                      );
+                      if (selected?.href !== item.href) {
+                        setTimeout(() => {
+                          document.getElementById("pdf-viewer")?.scrollIntoView({ behavior: "smooth" });
+                        }, 100);
+                      }
+                    }}
+                  >
+                    <i className={selected?.href === item.href ? "fas fa-times" : "fas fa-book-reader"} aria-hidden />
+                    {selected?.href === item.href ? t("close") : t("read")}
+                  </button>
+                )}
+                <a href={item.href} download className={styles.docDownloadBtn} aria-label={`${t("download")} — ${item.label}`}>
                   <i className="fas fa-download" aria-hidden />
                 </a>
               </div>

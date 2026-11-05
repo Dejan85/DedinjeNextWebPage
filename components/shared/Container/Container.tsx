@@ -1,5 +1,5 @@
 import type { HTMLAttributes, PropsWithChildren } from "react";
-import "./Container.module.css";
+import "./Container.css";
 
 export type ContainerVariant = "default" | "fluid" | "wide";
 

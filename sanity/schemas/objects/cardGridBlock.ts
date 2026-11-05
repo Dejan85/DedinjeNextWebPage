@@ -37,6 +37,8 @@ export default defineType({
           fields: [
             { name: "icon", title: "Ikonica", type: "string" },
             { name: "title", title: "Naslov", type: "localeString" },
+            { name: "subtitle", title: "Podnaslov (opciono)", type: "localeString" },
+            { name: "linkLabel", title: "Tekst linka (opciono)", type: "localeString" },
             {
               name: "value",
               title: "Vrednost (opciono, npr. \"1200\" za kcal)",

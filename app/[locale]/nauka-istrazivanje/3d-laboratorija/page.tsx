@@ -25,7 +25,9 @@ export default async function Lab3dPage({
   let page: PatientPage | null = null;
 
   try {
-    const raw = await client.fetch<PatientPage>(PAGE_BY_SLUG_QUERY, { slug: SLUG });
+    const raw = process.env.VERCEL_ENV === "preview" && process.env.NAUKA_CONTENT_PREVIEW === "true"
+      ? null
+      : await client.fetch<PatientPage>(PAGE_BY_SLUG_QUERY, { slug: SLUG });
     page = raw ? localize(raw, locale as Locale) : null;
   } catch (error) {
     console.error("⚠️ Sanity fetch failed:", error);

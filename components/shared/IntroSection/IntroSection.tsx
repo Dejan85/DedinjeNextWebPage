@@ -13,6 +13,7 @@ export interface IntroSectionStat {
 }
 
 interface IntroSectionProps {
+  highlighted?: boolean;
   icon?: string;
   heading: string;
   paragraphs: string[];
@@ -22,6 +23,7 @@ interface IntroSectionProps {
 }
 
 export default function IntroSection({
+  highlighted,
   icon,
   heading,
   paragraphs,
@@ -30,7 +32,7 @@ export default function IntroSection({
   background = "white",
 }: IntroSectionProps) {
   return (
-    <Section padding="medium" background={background}>
+    <Section padding="medium" background={background} className={highlighted ? styles.highlighted : undefined}>
       <Container>
         <div className={styles.intro}>
           {icon && (

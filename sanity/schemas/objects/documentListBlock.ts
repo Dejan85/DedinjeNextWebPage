@@ -26,7 +26,7 @@ export default defineType({
           fields: [
             { name: "icon", title: "Ikonica", type: "string" },
             { name: "label", title: "Naziv dokumenta", type: "localeString", validation: (Rule) => Rule.required() },
-            { name: "href", title: "Link ka PDF-u", type: "string", validation: (Rule) => Rule.required() },
+            { name: "href", title: "Link ka dokumentu (PDF, XLSX…)", type: "string", validation: (Rule) => Rule.required() },
             { name: "year", title: "Godina (opciono)", type: "string" },
           ],
           preview: { select: { title: "label.sr", subtitle: "year" } },

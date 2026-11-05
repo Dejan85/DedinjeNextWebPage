@@ -1,0 +1,17 @@
+.git/
+.next/
+.vercel/
+node_modules/
+out/
+.env*
+*.pem
+*.key
+*.token
+credentials.json
+service-account.json
+.aws/
+.agents/
+.codex/
+.claude/
+miljenko-materijal/
+docs za ubacivanje/

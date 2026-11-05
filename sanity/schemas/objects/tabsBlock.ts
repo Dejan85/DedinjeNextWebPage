@@ -99,6 +99,12 @@ export default defineType({
               type: "array",
               of: [{ type: "localeText" }],
             },
+            {
+              name: "processSteps",
+              title: "Koraci procesa (opciono)",
+              type: "array",
+              of: [{ type: "localeString" }],
+            },
           ],
           preview: { select: { title: "label.sr" } },
         },

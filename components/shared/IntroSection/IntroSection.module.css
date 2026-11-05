@@ -1,3 +1,7 @@
+.highlighted.highlighted {
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
 .intro {
   display: flex;
   gap: 28px;

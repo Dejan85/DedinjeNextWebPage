@@ -26,6 +26,7 @@ export interface ProcedureTab {
   introList?: string[];
   focusCards?: ProcedureFocusCard[];
   outroParagraphs?: string[];
+  processSteps?: string[];
 }
 
 interface ProcedureTabsProps {
@@ -107,6 +108,17 @@ export default function ProcedureTabs({
               </div>
             ))}
           </div>
+        )}
+
+        {tab.processSteps && tab.processSteps.length > 0 && (
+          <ol className={styles.processSteps}>
+            {tab.processSteps.map((step, idx) => (
+              <li key={idx}>
+                <span className={styles.processNumber} aria-hidden>{idx + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
         )}
 
         {tab.outroParagraphs?.map((p, idx) => <p key={idx}>{p}</p>)}

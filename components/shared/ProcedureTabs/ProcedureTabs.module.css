@@ -1,3 +1,42 @@
+.processSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.processSteps li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--gray-800);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.processNumber {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+}
+
+@media (max-width: 768px) {
+  .processSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .tabContent {
   display: flex;
   flex-direction: column;

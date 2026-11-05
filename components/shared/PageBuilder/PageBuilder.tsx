@@ -79,6 +79,7 @@ export default function PageBuilder({ blocks }: PageBuilderProps) {
             return (
               <IntroSection
                 key={idx}
+                highlighted={block.highlighted}
                 icon={block.icon}
                 heading={block.heading}
                 paragraphs={block.paragraphs}

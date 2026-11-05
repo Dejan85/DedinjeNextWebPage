@@ -134,6 +134,22 @@
   margin: 0;
 }
 
+.card p.cardSubtitle {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+
+.cardLinkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 14px;
+}
+
 .cardContactPerson {
   display: flex;
   align-items: center;

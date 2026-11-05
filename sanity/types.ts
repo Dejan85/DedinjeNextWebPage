@@ -60,6 +60,7 @@ export interface Page {
 
 export interface IntroSectionBlock {
   _type: "introSection";
+  highlighted?: boolean;
   icon?: string;
   heading: string;
   paragraphs: string[];
@@ -84,6 +85,8 @@ export interface CardGridBlockData {
   cards: {
     icon?: string;
     title?: string;
+    subtitle?: string;
+    linkLabel?: string;
     value?: string;
     description?: string;
     href?: string;
@@ -179,6 +182,7 @@ export interface TabsBlockTab {
   introList?: string[];
   focusCards?: TabsBlockFocusCard[];
   outroParagraphs?: string[];
+  processSteps?: string[];
 }
 
 export interface TabsBlockData {

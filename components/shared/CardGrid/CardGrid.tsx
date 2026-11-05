@@ -6,6 +6,8 @@ import styles from "./CardGrid.module.css";
 export interface CardGridItem {
   icon?: string;
   title?: string;
+  subtitle?: string;
+  linkLabel?: string;
   value?: string;
   description?: string;
   href?: string;
@@ -73,7 +75,13 @@ export default function CardGrid({
                   <div className={styles.cardValue}>{card.value}</div>
                 )}
                 {card.title && <h4>{card.title}</h4>}
+                {card.subtitle && <p className={styles.cardSubtitle}>{card.subtitle}</p>}
                 {card.description && <p>{card.description}</p>}
+                {card.href && card.linkLabel && (
+                  <span className={styles.cardLinkLabel}>
+                    {card.linkLabel} <i className="fas fa-arrow-right" aria-hidden />
+                  </span>
+                )}
                 {card.contactPerson && (
                   <div className={styles.cardContactPerson}>
                     <i className="fas fa-user" aria-hidden /> {card.contactPerson}

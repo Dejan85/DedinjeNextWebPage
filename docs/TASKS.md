@@ -1,5 +1,7 @@
 # Tasks — Institut Dedinje
 
+- 🟡 **NAUKA-2026-11-05 — Usklađivanje sa `miljenko-materijal`** (kreirano 2026-11-05). Postojeće NIO/SAIGE/3D stranice. Uklanjanje starog SAIGE bloka, tok inovacije, plavi uvod i podnaslovi/linkovi laboratorije, kompletan XLSX za preuzimanje. Provereno svih 39 imena/ORCID prema Excelu i identičnost tri PDF-a. Fotografije opreme i galerije nisu dostavljene. Sanity ažuriranje kroz ciljanu `update:nauka-miljenko` skriptu, podrazumevano samo plan. TypeScript i ciljani ESLint prolaze (osim šest potvrđenih ranijih grešaka u zajedničkom types fajlu), Playwright rezervnog sadržaja prolazi, puni lint 28 ranijih problema. Ispravljen Container CSS problem; Vercel preview build uspešno završen. Preview deployment dpl_B8VaMCVQkj2rSShXSyw2PsdarnDH uspešno objavljen i testiran bez prijave; prikazuje nove lokalne podatke Nauke, uključujući XLSX. Korisnik odobrio share link bez isteka. Produkciona objava aplikacije/XLSX-a i primena CMS plana ostaju otvorene.
+
 Tracker za (1) postepenu Sanity migraciju stranica i (2) pojedinačne stavke iz
 backloga. Kad task završiš → vidi "Definicija završenog taska" u
 [`../CLAUDE.md`](../CLAUDE.md), i ažuriraj ovaj fajl + [`PROJECT_STATUS.md`](PROJECT_STATUS.md).

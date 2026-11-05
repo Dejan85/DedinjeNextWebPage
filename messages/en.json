@@ -18,6 +18,7 @@
     "ctaButton": "Contact Us"
   },
   "DocumentList": {
+    "download": "Download",
     "read": "Read",
     "close": "Close",
     "previewSubtitle": "Document preview"

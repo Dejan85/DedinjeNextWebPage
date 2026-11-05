@@ -40,7 +40,9 @@ export default async function Lab3dSubPage({
   let page: PatientPage | null = null;
 
   try {
-    const raw = await client.fetch<PatientPage>(PAGE_BY_SLUG_QUERY, {
+    const raw = process.env.VERCEL_ENV === "preview" && process.env.NAUKA_CONTENT_PREVIEW === "true"
+      ? null
+      : await client.fetch<PatientPage>(PAGE_BY_SLUG_QUERY, {
       slug: `3d-laboratorija-${slug}`,
     });
     page = raw ? localize(raw, locale as Locale) : null;

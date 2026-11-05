@@ -40,6 +40,21 @@ Konvertovana iz client u **server component**:
 
 ## Kako pokrenuti migraciju
 
+Za dopunu Nauke iz `miljenko-materijal` koristi se `npm run update:nauka-miljenko`.
+Podrazumevano samo proverava plan za četiri postojeća dokumenta. Posle objave
+aplikacije i XLSX fajla, `node node_modules/tsx/dist/cli.mjs scripts/update-nauka-miljenko.ts --apply` primenjuje
+ciljane izmene u jednoj transakciji, uz proveru revizija i rezervnu kopiju u
+sistemskom privremenom folderu. Čuva ostali sadržaj i postojeće EN prevode.
+Ova dopuna uvodi opciona polja `introSection.highlighted`,
+`cardGridBlock.cards[].subtitle/linkLabel` i `tabsBlock.tabs[].processSteps`.
+Lista dokumenata podržava preuzimanje XLSX-a, a ugrađeni pregled prikazuje PDF.
+
+Za pregled Nauke pre CMS objave postoji serverska promenljiva
+`NAUKA_CONTENT_PREVIEW=true`, koja se uvažava samo kada je `VERCEL_ENV=preview`.
+Tada NIO, SAIGE i glavna/podstranice laboratorije prikazuju lokalne `data.ts`
+podatke. Ostale stranice i navigacija koriste uobičajeni CMS sadržaj.
+Promenljiva se postavlja samo na konkretnom preview deploymentu.
+
 ```bash
 # 1. Pokreni migraciju
 npm run migrate:director

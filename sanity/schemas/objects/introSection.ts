@@ -7,6 +7,12 @@ export default defineType({
   icon: () => "👋",
   fields: [
     defineField({
+      name: "highlighted",
+      title: "Plava pozadina uvoda",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
       name: "icon",
       title: "Ikonica",
       type: "string",
