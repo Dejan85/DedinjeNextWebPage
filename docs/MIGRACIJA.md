@@ -55,6 +55,11 @@ Tada NIO, SAIGE i glavna/podstranice laboratorije prikazuju lokalne `data.ts`
 podatke. Ostale stranice i navigacija koriste uobičajeni CMS sadržaj.
 Promenljiva se postavlja samo na konkretnom preview deploymentu.
 
+**Objavljeno 11.12.2026.** Oba ciljana plana (nauka i edukacija) primenjena su
+u produkcionom CMS-u nakon objave novih ruta/fajlova. Povratni dry-run obe
+skripte potvrđuje da nema preostalih izmena. Produkcijski javni prikaz proveren
+je Playwright-om; detalji u `PROJECT_STATUS.md`.
+
 Materijal za medicinsko osoblje iz mejla od 05.11.2026. ažurira se kroz
 `npm run update:edukacija-medicinsko-osoblje`. Podrazumevano se samo prikazuje
 plan za sedam stranica i jednu stavku navigacije. Tek posle objave nove rute i
