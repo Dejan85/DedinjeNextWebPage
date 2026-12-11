@@ -73,6 +73,12 @@ const STATIC_ROUTES = [
 
   "/edukacija",
   "/edukacija/interna-edukacija",
+  "/edukacija/sestrinska-edukacija",
+  "/edukacija/sestrinska-edukacija/istorijat",
+  "/edukacija/sestrinska-edukacija/interna-edukacija",
+  "/edukacija/sestrinska-edukacija/kpr-kurs",
+  "/edukacija/sestrinska-edukacija/pripravnicki-staz",
+  "/edukacija/sestrinska-edukacija/program-kratkih-studija",
   "/edukacija/kme-2024",
   "/edukacija/kme-2024/kme-medicinske-sestre-tehnicari",
   "/edukacija/kongresi",

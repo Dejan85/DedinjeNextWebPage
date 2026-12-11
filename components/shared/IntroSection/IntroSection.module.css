@@ -8,6 +8,20 @@
   align-items: flex-start;
 }
 
+.introImage {
+  margin: 28px auto 0;
+  max-width: 800px;
+}
+
+.introImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
 .introIcon {
   width: 72px;
   height: 72px;

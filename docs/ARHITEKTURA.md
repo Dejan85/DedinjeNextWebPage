@@ -9,6 +9,18 @@ sadržaja na Sanity: [`MIGRACIJA.md`](MIGRACIJA.md). Šta je već migrirano vs.
 
 ## 1. Struktura repozitorijuma
 
+Dopuna 05.11.2026. — ulaz u edukaciju sestara/tehničara nazvan je „Медицинско
+особље”, sa pet celina na postojećem `/edukacija/sestrinska-edukacija` hubu.
+Posebna interna edukacija medicinskog osoblja nalazi se na
+`/edukacija/sestrinska-edukacija/interna-edukacija`, Sanity slug
+`sestrinska-edukacija-interna-edukacija`. Zajednički `introSection` dobio je
+opciona polja `image` (putanja) i `imageAlt` (`localeString`).
+
+Dopuna 11.12.2026. — glavna edukacija i šest stranica medicinskog osoblja
+imaju lokalne `data.ts` (SR) i `data.en.ts` (EN) izvore. `page.tsx` bira jezik
+rezervnog/preview sadržaja prema locale rute; breadcrumbs i metadata prate
+isti jezik. U normalnom radu prednost zadržava lokalizovan CMS sadržaj.
+
 ```
 app/[locale]/layout.tsx SVE rute (App Router), ugnježdeni layout (next-intl setup, Header/Footer rendering); Header/Footer se rendivaju ovde (nisu u root, da bi se ažurirali pri soft navigaciji između `/` i `/en`)
 app/[locale]/           SVE rute (App Router), svaka sa page.tsx + page.module.css (+ metadata.ts kad treba) — ugnježdene pod dinamički [locale] segment (next-intl, vidi §2.1)

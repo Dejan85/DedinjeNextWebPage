@@ -26,6 +26,12 @@ const programi: CardGridBlockData = {
   subtitle: "Акредитоване школе за стручно усавршавање",
   cards: [
     {
+      icon: "fas fa-user-nurse",
+      title: "Медицинско особље",
+      description: "Едукација медицинских сестара и техничара — историјат, интерна едукација, курс КПР, приправнички стаж и програм кратких студија.",
+      href: "/edukacija/sestrinska-edukacija",
+    },
+    {
       icon: "fas fa-heart-pulse",
       title: "Школа ехокардиографије",
       href: "/edukacija/programi/skola-ehokardiografije-prof-dr-aleksandra-nikolic",

@@ -95,7 +95,7 @@ const DEFAULT_MENU: MenuItem[] = [
       { title: "Едукативни програми", link: "/edukacija/programi" },
       { title: "Интерна едукација", link: "/edukacija/interna-edukacija" },
       {
-        title: "Едукација медицинских сестара и техничара",
+        title: "Медицинско особље",
         link: "/edukacija/sestrinska-edukacija",
       },
       { title: "Радионице", link: "/edukacija/radionice" },

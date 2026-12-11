@@ -61,6 +61,8 @@ export interface Page {
 export interface IntroSectionBlock {
   _type: "introSection";
   highlighted?: boolean;
+  image?: string;
+  imageAlt?: string;
   icon?: string;
   heading: string;
   paragraphs: string[];

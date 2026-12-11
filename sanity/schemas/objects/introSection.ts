@@ -6,6 +6,8 @@ export default defineType({
   type: "object",
   icon: () => "👋",
   fields: [
+    defineField({ name: "image", title: "Slika (putanja, opciono)", type: "string" }),
+    defineField({ name: "imageAlt", title: "Opis slike", type: "localeString" }),
     defineField({
       name: "highlighted",
       title: "Plava pozadina uvoda",

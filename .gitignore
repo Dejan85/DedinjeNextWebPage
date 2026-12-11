@@ -60,6 +60,7 @@ service-account.json
 # sirov materijal za unos sadržaja (docx/email prepiska od odeljenja, ne izvor istine za kod)
 /docs za ubacivanje/
 /miljenko-materijal/
+/.codex-remote-attachments/
 
 # typescript
 *.tsbuildinfo

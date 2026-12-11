@@ -1,4 +1,5 @@
 import Container from "../Container/Container";
+import Image from "../Image/Image";
 import { Section } from "../Section/Section";
 import styles from "./IntroSection.module.css";
 
@@ -14,6 +15,8 @@ export interface IntroSectionStat {
 
 interface IntroSectionProps {
   highlighted?: boolean;
+  image?: string;
+  imageAlt?: string;
   icon?: string;
   heading: string;
   paragraphs: string[];
@@ -24,6 +27,8 @@ interface IntroSectionProps {
 
 export default function IntroSection({
   highlighted,
+  image,
+  imageAlt,
   icon,
   heading,
   paragraphs,
@@ -47,6 +52,12 @@ export default function IntroSection({
             ))}
           </div>
         </div>
+
+        {image && (
+          <div className={styles.introImage}>
+            <Image src={image} alt={imageAlt || heading} width={800} height={600} objectFit="contain" />
+          </div>
+        )}
 
         {badges && badges.length > 0 && (
           <div className={styles.badgeGrid}>

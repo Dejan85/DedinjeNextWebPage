@@ -12,8 +12,8 @@ const nav: CardGridBlockData = {
     {
       icon: "fas fa-graduation-cap",
       title: "Интерна едукација (КМЕ)",
-      description: "Континуирана медицинска едукација за све запослене",
-      href: "/edukacija/interna-edukacija",
+      description: "Континуирана едукација медицинских сестара, техничара, приправника и волонтера",
+      href: "/edukacija/sestrinska-edukacija/interna-edukacija",
     },
     {
       icon: "fas fa-heart-pulse",
@@ -37,7 +37,7 @@ const nav: CardGridBlockData = {
 };
 
 export const DATA: PatientPage = {
-  title: "Едукација медицинских сестара и техничара",
+  title: "Медицинско особље",
   subtitle:
     "Едукација медицинских сестара и техничара представља темељ сигурног, савременог и ефикасног здравственог система",
   pageBuilder: [nav],

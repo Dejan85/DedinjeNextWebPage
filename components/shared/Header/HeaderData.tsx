@@ -4,6 +4,7 @@ import { NAVIGATION_QUERY } from "@/sanity/lib/queries";
 import { localize, type Locale } from "@/sanity/lib/locale";
 import type { Navigation } from "@/sanity/types";
 import Header from "./Header";
+import { EDUCATION_CONTENT_PREVIEW } from "@/lib/education-preview";
 
 async function getNavigationData(locale: Locale) {
   try {
@@ -25,5 +26,14 @@ async function getNavigationData(locale: Locale) {
 export default async function HeaderData() {
   const locale = (await getLocale()) as Locale;
   const navigation = await getNavigationData(locale);
+  if (EDUCATION_CONTENT_PREVIEW && navigation?.mainMenu) {
+    for (const item of navigation.mainMenu) {
+      for (const child of item.submenu ?? []) {
+        if (child.link === "/edukacija/sestrinska-edukacija") {
+          child.title = locale === "en" ? "Medical staff" : "Медицинско особље";
+        }
+      }
+    }
+  }
   return <Header menu={navigation?.mainMenu} locale={locale} />;
 }

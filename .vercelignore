@@ -12,6 +12,7 @@ service-account.json
 .aws/
 .agents/
 .codex/
+.codex-remote-attachments/
 .claude/
 miljenko-materijal/
 docs za ubacivanje/

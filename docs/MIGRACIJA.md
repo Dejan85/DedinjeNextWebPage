@@ -55,6 +55,25 @@ Tada NIO, SAIGE i glavna/podstranice laboratorije prikazuju lokalne `data.ts`
 podatke. Ostale stranice i navigacija koriste uobičajeni CMS sadržaj.
 Promenljiva se postavlja samo na konkretnom preview deploymentu.
 
+Materijal za medicinsko osoblje iz mejla od 05.11.2026. ažurira se kroz
+`npm run update:edukacija-medicinsko-osoblje`. Podrazumevano se samo prikazuje
+plan za sedam stranica i jednu stavku navigacije. Tek posle objave nove rute i
+fotografije, direktna komanda
+`node node_modules/tsx/dist/cli.mjs scripts/update-edukacija-medicinsko-osoblje.ts --apply`
+upisuje izmene u jednoj transakciji, uz proveru revizija i rezervnu kopiju u temp
+folderu. Za medicinsko osoblje upisuju se pripremljeni SR i EN tekstovi iz
+`data.ts` / `data.en.ts`; skripta prekida plan ako lokalizovanom polju nedostaje
+EN prevod ili se dužine nizova ne podudaraju. Na glavnoj stranici edukacije
+menja se samo kartica medicinskog osoblja, uz očuvanje ostalog CMS sadržaja.
+Prevodi ostaju za ljudski pregled (`enReviewed: false`).
+Za lokalni ili Vercel preview postaviti `VERCEL_ENV=preview` i
+`EDUKACIJA_CONTENT_PREVIEW=true`. Tada pripremljeni podaci i naziv menija mogu
+da se pregledaju na oba jezika pre CMS objave. Izbor lokalnih podataka prati
+locale rute, uključujući rezervni prikaz kada CMS nije dostupan.
+Interna edukacija sestara/tehničara ima svoju
+rutu `/edukacija/sestrinska-edukacija/interna-edukacija`.
+`introSection` podržava opcionu sliku preko `image` i lokalizovanog `imageAlt`.
+
 ```bash
 # 1. Pokreni migraciju
 npm run migrate:director
