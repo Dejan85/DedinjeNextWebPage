@@ -21,6 +21,11 @@ imaju lokalne `data.ts` (SR) i `data.en.ts` (EN) izvore. `page.tsx` bira jezik
 rezervnog/preview sadržaja prema locale rute; breadcrumbs i metadata prate
 isti jezik. U normalnom radu prednost zadržava lokalizovan CMS sadržaj.
 
+Javni `sanity/lib/client.ts` eksplicitno koristi `perspective: "published"`.
+API verzija 2024-01-01 sa tokenom inače uključuje draftove, pa upit po slugu
+može izabrati stariji draft umesto objavljenog dokumenta. Studio koristi
+sopstvenu konfiguraciju; radne verzije ostaju sačuvane.
+
 ```
 app/[locale]/layout.tsx SVE rute (App Router), ugnježdeni layout (next-intl setup, Header/Footer rendering); Header/Footer se rendivaju ovde (nisu u root, da bi se ažurirali pri soft navigaciji između `/` i `/en`)
 app/[locale]/           SVE rute (App Router), svaka sa page.tsx + page.module.css (+ metadata.ts kad treba) — ugnježdene pod dinamički [locale] segment (next-intl, vidi §2.1)

@@ -66,6 +66,10 @@ folderu. Za medicinsko osoblje upisuju se pripremljeni SR i EN tekstovi iz
 EN prevod ili se dužine nizova ne podudaraju. Na glavnoj stranici edukacije
 menja se samo kartica medicinskog osoblja, uz očuvanje ostalog CMS sadržaja.
 Prevodi ostaju za ljudski pregled (`enReviewed: false`).
+Obe ciljane skripte (`update:nauka-miljenko` i
+`update:edukacija-medicinsko-osoblje`) porede sadržaj sa `isDeepStrictEqual`,
+jer Sanity može promeniti redosled JSON ključeva pri upisu. Ponovljeni dry-run
+posle primene ne treba da prikaže plan novih izmena.
 Za lokalni ili Vercel preview postaviti `VERCEL_ENV=preview` i
 `EDUKACIJA_CONTENT_PREVIEW=true`. Tada pripremljeni podaci i naziv menija mogu
 da se pregledaju na oba jezika pre CMS objave. Izbor lokalnih podataka prati

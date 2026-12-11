@@ -9,6 +9,7 @@ import dotenv from "dotenv";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { DATA as nio } from "../app/[locale]/nauka-istrazivanje/nio/data";
 import { DATA as saige } from "../app/[locale]/nauka-istrazivanje/saige-projekat/data";
 import { HUB_DATA, SUB_DATA } from "../app/[locale]/nauka-istrazivanje/3d-laboratorija/data";
@@ -152,7 +153,7 @@ async function main() {
   const pages = await client.fetch<StoredPage[]>("*[_id in $ids]", { ids });
   if (pages.length !== ids.length) throw new Error("Nisu pronađene sve postojeće stranice");
   const changes = pages.map((page) => ({ before: page, after: updatePage(page) }))
-    .filter(({ before, after }) => JSON.stringify(before) !== JSON.stringify(after));
+    .filter(({ before, after }) => !isDeepStrictEqual(before, after));
   for (const { before, after } of changes) {
     console.log(`${apply ? "Upis" : "Plan"}: ${before._id}, blokovi ${before.pageBuilder.length} → ${after.pageBuilder.length}`);
   }

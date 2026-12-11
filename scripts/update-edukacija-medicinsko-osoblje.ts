@@ -9,6 +9,7 @@ import dotenv from "dotenv";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { schemaTypes } from "../sanity/schemas";
 import type { PatientPage } from "../sanity/types";
 import { DATA as education } from "../app/[locale]/edukacija/data";
@@ -111,7 +112,7 @@ async function main() {
       programs.cards = [{ ...card, _key: "medical-staff-entry" }, ...(programs.cards as Content[]).filter((item) => item.href !== card.href)];
       fields = { pageBuilder: blocks };
     }
-    if (Object.entries(fields).some(([key, value]) => JSON.stringify(before?.[key]) !== JSON.stringify(value))) {
+    if (Object.entries(fields).some(([key, value]) => !isDeepStrictEqual(before?.[key], value))) {
       changes.push({ before, id, fields });
     }
   }
@@ -122,7 +123,7 @@ async function main() {
     .filter((item) => item.link === "/edukacija/sestrinska-edukacija");
   if (staffItems.length !== 1) throw new Error("Očekivana je jedna postojeća stavka menija za medicinsko osoblje");
   staffItems[0].title = { _type: "localeString", sr: "Медицинско особље", en: "Medical staff" };
-  if (JSON.stringify(menu) !== JSON.stringify(navigation.mainMenu)) {
+  if (!isDeepStrictEqual(menu, navigation.mainMenu)) {
     changes.push({ before: navigation, id: navigation._id, fields: { mainMenu: menu } });
   }
   for (const change of changes) console.log(`${apply ? "Upis" : "Plan"}: ${change.id} (${change.before ? "izmena" : "nov dokument"})`);
